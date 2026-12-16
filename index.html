@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRTS Media Production Services</title>
+<meta name="description" content="تطبيق FRTS Media Production Services: توزيع الأغاني على المنصات، بيتس جاهزة وبيت مخصوص، ميكس وماستر.">
+<meta property="og:title" content="FRTS Media Production Services">
+<meta property="og:description" content="توزيع الأغاني على المنصات، بيتس جاهزة وبيت مخصوص، ميكس وماستر.">
+<meta property="og:image" content="https://mozian9.github.io/frts/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<style>
+  :root {
+    --green: #08A800;
+    --green-deep: #067A00;
+    --ink: #16181A;
+    --ink-soft: #4A4F55;
+    --line: #E3E6E8;
+    --paper: #FFFFFF;
+    --paper-soft: #F7F9F7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--paper-soft);
+    color: var(--ink);
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Tahoma", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px 28px 32px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(22, 24, 26, 0.07);
+  }
+  .logo { width: 200px; max-width: 70%; height: auto; display: block; margin: 0 auto 22px; }
+  h1 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: 0; }
+  .sub { margin: 0 0 26px; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--green);
+    color: #fff;
+    border: 1px solid var(--green);
+    transition: background 120ms ease;
+  }
+  .btn[aria-disabled="true"] {
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+    border: 1px dashed var(--line);
+    cursor: default;
+    pointer-events: none;
+  }
+  .btn:not([aria-disabled="true"]):hover { background: var(--green-deep); border-color: var(--green-deep); }
+  .note { margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft); min-height: 1.6em; }
+  .stores { margin: 18px 0 0; padding: 0; list-style: none; display: none; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .stores li a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  footer { margin: 22px 0 0; font-size: 12px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="logo.png" alt="FRTS Media Production Services">
+  <h1>FRTS Media Production Services</h1>
+  <p class="sub">توزيع الأغاني على المنصات، بيتس جاهزة وبيت مخصوص، ميكس وماستر.</p>
+
+  <a class="btn" id="go" href="#" aria-disabled="true" rel="noopener">قريباً على المتاجر</a>
+  <p class="note" id="note">التطبيق هينزل على المتاجر قريب، واللينك ده هيفضل هو هو.</p>
+  <ul class="stores" id="stores"></ul>
+  <footer>FRTS Media Production Services</footer>
+</main>
+
+<script>
+  /* The one line to change when the app moves, or lands on another store.
+     Leave a url empty and that store is treated as not published yet. */
+  const LISTINGS = [
+    { name: "APKPure",  url: "" },
+    { name: "Uptodown", url: "" },
+    { name: "itch.io",  url: "" }
+  ];
+
+  const live = LISTINGS.filter(function (s) { return s.url && s.url.trim() !== ""; });
+  const ua = navigator.userAgent || "";
+  const isAndroid = /android/i.test(ua);
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && "ontouchend" in document);
+
+  const go = document.getElementById("go");
+  const note = document.getElementById("note");
+  const stores = document.getElementById("stores");
+
+  function close(text) {
+    go.setAttribute("aria-disabled", "true");
+    go.removeAttribute("href");
+    go.textContent = text;
+  }
+
+  if (live.length === 0) {
+    close("قريباً على المتاجر");
+    note.textContent = "التطبيق هينزل على المتاجر قريب، واللينك ده هيفضل هو هو.";
+  } else if (isIOS) {
+    close("التطبيق لأندرويد");
+    note.textContent = "نسخة الآيفون لسه مش موجودة. لو معاك موبايل أندرويد، افتح اللينك ده منه.";
+  } else {
+    go.setAttribute("aria-disabled", "false");
+    go.setAttribute("href", live[0].url);
+    go.textContent = "نزّل التطبيق";
+    note.textContent = isAndroid ? "" : "افتح اللينك من موبايل أندرويد عشان تنزّل التطبيق.";
+    if (live.length > 1) {
+      stores.style.display = "flex";
+      live.slice(1).forEach(function (s) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = s.url;
+        a.rel = "noopener";
+        a.textContent = s.name;
+        li.appendChild(a);
+        stores.appendChild(li);
+      });
+    }
+  }
+</script>
+</body>
+</html>
